@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="./favicon.png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta http-equiv="content-security-policy" content="">
+		<link href="./_app/immutable/assets/_layout.e41a4111.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/ArticleMeta.abc8c39f.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2014-11-29-on-reactive.1d166b07.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2015-01-20-fronteers-2014-css.c1f1e55f.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2015-04-15-fronteers-2014-a-glossary.7246c081.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/Lightbox.ef707f92.css" rel="stylesheet">
+		<link rel="modulepreload" href="./_app/immutable/entry/start.8bb53fb6.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/index.f054af2f.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/singletons.b8cd234c.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/control.e7f5239e.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/app.74683ed1.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/preload-helper.41c905a7.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/_layout.svelte.a0264d24.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/_layout.ts.3ea2b760.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/_layout.6a830c33.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/_slug_-page.svelte.d76af047.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/ArticleMeta.ae13e69e.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/MetaTags.c7dd54e2.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/_slug_-page.ts.5b0c2a42.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/_page.b11bff7c.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/index.2defaa64.js"><title>Enterprise Asset Tracking with Teltonika and Home Assistant</title><!-- HEAD_svelte-1g8izgd_START --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" integrity="sha384-Xi8rHCmBmhbuyyhbI88391ZKP2dmfnOl4rT9ZfRI7mLTdk1wblIUnrIq35nqwEvC" crossorigin="anonymous"><!-- HEAD_svelte-1g8izgd_END --><!-- HEAD_svelte-1h7w4y4_START --><meta name="robots" content="index,follow"><meta name="googlebot" content="index,follow"><meta name="description" content="Recently I decided to set up enterprise-grade vehicle tracking for my car. What started as a simple project to monitor location turned into a comprehensive fleet management system with real-time data visualization in Home Assistant. This post covers..."><meta property="og:url" content="https://mdworld.nl//asset-tracking">
+
+    
+
+    <meta property="og:title" content="Enterprise Asset Tracking with Teltonika and Home Assistant">
+
+    <meta property="og:description" content="Recently I decided to set up enterprise-grade vehicle tracking for my car. What started as a simple project to monitor location turned into a comprehensive fleet management system with real-time data visualization in Home Assistant. This post covers...">
+
+    <meta property="og:image" content="https://mdworld.nl/mdworld-ross/logos/logo-48.png">
+        <meta property="og:image:alt" content="MDWorld Logo">
+        <meta property="og:image:width" content="48">
+        <meta property="og:image:height" content="48">
+
+    
+
+    
+
+    <meta property="og:site_name" content="https://mdworld.nl"><!-- HEAD_svelte-1h7w4y4_END -->
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">
+
+
+
+
+<header class="svelte-1315bri"><div class="header-container main-column svelte-1315bri"><a href="/" class="svelte-1315bri"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 694 586" class="svg svelte-owt51e"><title>The mdworld.nl logo</title><defs><linearGradient id="b"><stop offset="0" stop-color="#1b561b"></stop><stop offset="1" stop-color="#267626"></stop></linearGradient><linearGradient id="c" x1="351.86" x2="350.941" y1="657.606" y2="508.861" gradientTransform="matrix(3.73431 0 0 3.73431 -969.841 -1888.906)" gradientUnits="userSpaceOnUse" xlink:href="#b"></linearGradient></defs><path fill="url(#c)" stroke="#232323" stroke-width="17.403" d="M163.79 173.12l-35.343 180.715L577.23 16.413l102.027 546.81-343.357-259.901 71.452-57.516 135.87 106.028-36.01-187.382-494.13 400.105L119.111 17.08l222.792 176.046-74.586 56.681z"></path></svg>
+      <span>MDWorld, a webdevelopment blog</span></a>
+
+    <nav class="svelte-1315bri"><ul class="svelte-1315bri"><li><a href="/about" class="svelte-1315bri">About</a></li>
+        <li><a href="https://github.com/mdvanes/" class="svelte-1315bri"><img src="images/github.svg" alt="Github" class="svelte-1315bri"></a></li>
+        <li><a href="https://mastodon.social/@mdworld" rel="me" class="svelte-1315bri"><img src="images/mastodon.svg" alt="Mastodon" class="svelte-1315bri"></a></li>
+        <li><a href="https://www.linkedin.com/in/mdvanes/" class="svelte-1315bri"><img src="images/linkedin.svg" alt="LinkedIn" class="svelte-1315bri"></a></li></ul></nav></div>
+</header>
+
+<main class="main-column">
+
+<article><h1>Enterprise Asset Tracking with Teltonika and Home Assistant</h1>
+  <p class="meta svelte-191nhos"><span>Published: 08-08-2025</span>
+  <a href="/" class="pill svelte-191nhos">mypc</a>
+</p>
+  <p>Recently I decided to set up enterprise-grade vehicle tracking for my car. What started as a simple project to monitor location turned into a comprehensive fleet management system with real-time data visualization in Home Assistant. This post covers the complete journey from hardware selection to home automation integration.</p>
+<p>I already had a vehicle tracker based on a Marvin Arduino device with LoRa connectivity, but it had some limitiations. LoRa has no coverage outside my country, and it had no on-board GPS, so it used LoRa triangulation to determine its location which is far less accurate.</p>
+<h2>Hardware Selection: Teltonika FMC003</h2>
+<p>After researching various GPS trackers, I settled on the <a href="https://teltonika-gps.com/products/trackers/fmc003" rel="nofollow">Teltonika FMC003</a>, an enterprise-grade vehicle tracker. Key factors in this decision:</p>
+<ul><li>Listed as compatible on <a href="https://www.traccar.org/devices/" rel="nofollow">traccar.org</a>, where Traccar integrates well with Home Assistant.</li>
+<li>It plugs into the OBD-II port of the car for power and can read vehicle diagnostics like battery charge and odometer</li>
+<li>Supports 4G connectivity with standard SIM cards and has on-board GPS.</li></ul>
+<p>The device costs around €67-97 depending on the supplier, which is reasonable for enterprise hardware and not prohibitively expensive for hobbyists. It’s an improvement over my </p>
+<h2>Connectivity: KPN IoT SIM</h2>
+<p>For connectivity, I used a KPN IoT SIM card. It is possible to request free trial SIMs at portal.kpnthings.com which are limited to 100MB per month and are valid for one year after activation.</p>
+<p>The key here is APN selection as I found out:</p>
+<ul><li><code>kpnthings2.m2m</code>: (the default APN) is restricted to the KPN IoT platform only</li>
+<li><code>internet.m2m</code>: provides open internet access while still manageable through KPN’s portal</li></ul>
+<p>The latter is essential since we need the tracker to communicate with our self-hosted server over the public internet.</p>
+<h2>The OpenRemote Challenge</h2>
+<p>Initially, I planned to use Traccar, but the Teltonika device configuration documentation led me to OpenRemote instead. The device supports MQTT with TLS encryption, which requires a proper certificate authority - this ruled out simple self-signed certificates.</p>
+<p>OpenRemote provides a <a href="https://github.com/openremote/fleet-management/wiki/Tutorial%3A-Create-your-own-Fleet-Management-System" rel="nofollow">Fleet Management tutorial</a> specifically for Teltonika devices, making it the logical choice.</p>
+<h2>Self-Hosting OpenRemote</h2>
+<p>Setting up OpenRemote required some network configuration due to port conflicts on my home server:</p>
+<pre class="language-yaml"><!-- HTML_TAG_START --><code class="language-yaml"><span class="token comment"># Port mappings in docker-compose.yml</span>
+<span class="token comment"># Standard HTTPS for web interface</span>
+9743<span class="token punctuation">:</span><span class="token number">443</span>  <span class="token comment"># Instead of 443:443 (Caddy already uses 443)</span>
+<span class="token comment"># MQTT over TLS for device communication  </span>
+8883<span class="token punctuation">:</span><span class="token number">8883</span>
+<span class="token comment"># Let's Encrypt certificate renewal</span>
+8012<span class="token punctuation">:</span><span class="token number">80</span> <span class="token comment"># Forwarded via Caddy</span></code><!-- HTML_TAG_END --></pre>
+<h3>Certificate Management Automation</h3>
+<p>The biggest operational challenge is TLS certificate management. Let’s Encrypt certificates expire every 90 days, and each renewal requires updating the certificate on the physical tracking device.</p>
+<p>My current server already had port 80 in use by Pi-hole and a Caddy reverse proxy for accessing services on several subdomains that use Let’s Encrypt certificates.</p>
+<p>To realise this, I forward port 80 on my modem to port 8011 on the docker container for Caddy, but there map port 8011 to port 80. That way Let’s Encrypt certification renewal still works.</p>
+<p>However, I can’t use the existing Caddy reverse proxy for OpenRemote, because it needs MQTTS and Caddy doesn’t support that. OpenRemote uses it’s own proxy container with HAProxy to support that. To be able to renew certificates for this proxy, I forward unencrypted HTTP traffic from Caddy to the OpenRemote Proxy running on port 8012:</p>
+<pre class="language-undefined"><!-- HTML_TAG_START --><code class="language-undefined"># Snippet from Caddyfile
+
+# Redirect port 80 without httpS to openremote HaProxy, so SSL renewal will work
+http://my-openremote-server.example.com &#123;
+        reverse_proxy 192.168.0.3:8012
+&#125;</code><!-- HTML_TAG_END --></pre>
+<p>I automated the certificate extraction with a script (<code>~/openremote/getcert.sh</code>):</p>
+<pre class="language-bash"><!-- HTML_TAG_START --><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+
+<span class="token comment"># Extract the live certificate (symlink to latest)</span>
+<span class="token function">docker</span> <span class="token function">cp</span> <span class="token parameter variable">-L</span> openremote-proxy-1:/deployment/letsencrypt/live/my-openremote-server.example.com/fullchain.pem <span class="token builtin class-name">.</span>
+<span class="token function">mv</span> fullchain.pem fullchain1.pem
+
+<span class="token comment"># Reverse certificate order (required by Teltonika)</span>
+<span class="token function">awk</span> <span class="token string">'/-----BEGIN CERTIFICATE-----/&#123;x="cert"++i".pem"&#125;; &#123;print > x&#125;'</span> fullchain1.pem
+<span class="token function">ls</span> cert*.pem <span class="token operator">|</span> <span class="token function">sort</span> <span class="token parameter variable">-V</span> <span class="token parameter variable">-r</span> <span class="token operator">|</span> <span class="token function">xargs</span> <span class="token function">cat</span> <span class="token operator">></span> reversed_certchain.pem
+<span class="token function">rm</span> cert*.pem
+
+<span class="token builtin class-name">echo</span> fullchain1.pem reversed to reversed_certchain.pem
+
+<span class="token function">rm</span> fullchain1.pem
+
+<span class="token function">mv</span> reversed_certchain.pem fullchain.pem
+
+<span class="token builtin class-name">echo</span> cleaned up files and renamed result to fullchain.pem
+
+<span class="token comment"># Removed the rest of the script that uses ssmtp to mail the certificate to myself</span></code><!-- HTML_TAG_END --></pre>
+<p><strong>Critical lesson learned</strong>: Always use the <code>live/</code> symlink, not the <code>archive/</code> directory. The live certificate automatically points to the latest renewal (e.g., <code>fullchain4.pem</code> after multiple renewals).</p>
+<h2>Device Configuration with TCT</h2>
+<p>The Teltonika Configuration Tool (TCT) requires Windows and won’t work in ARM-based VMs like Parallels on Apple Silicon. Additionally, the device needs 30V power, so configuration must initially be done with the device connected to the vehicle’s OBD-II port. After some time, the battery in the device can be used so it doesn’t have to be plugged in to the OBD-II port. But after a reboot of the device, it will first have to be connected to an OBD-II port before it starts up again.</p>
+<p>Key configuration settings:</p>
+<p><strong>GPRS Tab:</strong></p>
+<ul><li>APN: <code>internet.m2m</code></li>
+<li>Enable GPRS</li></ul>
+<p><strong>Server Settings:</strong></p>
+<ul><li>Domain: <code>my-openremote-server.example.com</code></li>
+<li>Port: <code>8883</code> (MQTTS)</li>
+<li>Protocol: <code>MQTT</code></li>
+<li>TLS Encryption: <code>TLS/DTLS</code></li></ul>
+<p><strong>MQTTS Settings:</strong></p>
+<ul><li>MQTT Client Type: <code>AWS IoT Custom</code></li>
+<li>Data topic: <code>master/myFmc003/teltonika/%imei%/data</code></li>
+<li>Commands topic: <code>master/myFmc003/teltonika/%imei%/commands</code></li></ul>
+<p><strong>System Tab:</strong></p>
+<ul><li>Data Protocol: <code>Codec JSON</code></li></ul>
+<p><strong>Security Tab:</strong></p>
+<ul><li>Upload the reversed certificate chain (fullchain.pem)</li></ul>
+<h2>Home Assistant Integration</h2>
+<p>OpenRemote provides REST APIs, but they use OAuth2 with short-lived tokens (60 seconds). Since Home Assistant doesn’t natively support OAuth2 token refresh for REST sensors, I created a command-line sensor that handles authentication. I have to stress that this is not a recommended or safe way to deal with OAuth2.</p>
+<pre class="language-yaml"><!-- HTML_TAG_START --><code class="language-yaml"><span class="token key atrule">command_line</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">sensor</span><span class="token punctuation">:</span>
+      <span class="token key atrule">name</span><span class="token punctuation">:</span> fmc003
+      <span class="token key atrule">command</span><span class="token punctuation">:</span> <span class="token string">"token=$(curl -d 'grant_type=client_credentials&amp;client_id=homeassistant&amp;client_secret=SECRET' https://my-openremote-server.example.com:9743/auth/realms/master/protocol/openid-connect/token | jq -r .access_token) &amp;&amp; curl -L 'https://my-openremote-server.example.com:9743/api/master/asset/ASSET_ID' -H "Authorization: Bearer $token" | jq '&#123; coordinates: .attributes.location.value.coordinates, longitude: .attributes.location.value.coordinates[0], latitude: .attributes.location.value.coordinates[1], speed: .attributes.sp.value, charge: .attributes["57"].value, odometer: .attributes["389"].value, altitude: .attributes.alt.value &#125;'"</span>
+      <span class="token key atrule">value_template</span><span class="token punctuation">:</span> <span class="token string">"&#123;&#123; value_json.coordinates&#125;&#125;"</span>
+      <span class="token key atrule">json_attributes</span><span class="token punctuation">:</span>
+        <span class="token punctuation">-</span> latitude
+        <span class="token punctuation">-</span> longitude
+        <span class="token punctuation">-</span> charge
+        <span class="token punctuation">-</span> speed
+        <span class="token punctuation">-</span> odometer
+        <span class="token punctuation">-</span> altitude
+      <span class="token key atrule">icon</span><span class="token punctuation">:</span> <span class="token string">"mdi:car"</span></code><!-- HTML_TAG_END --></pre>
+<p>This approach:</p>
+<ol><li>Obtains a fresh OAuth token</li>
+<li>Fetches asset data from OpenRemote</li>
+<li>Transforms the JSON to extract relevant attributes</li>
+<li>Is refreshed by Home Assistant every 60 seconds by default</li></ol>
+<p>Note that SECRET and ASSET_ID should be replaced by values from OpenRemote. SECRET can be found under Users &gt; create a service user with “read:assets” rights. The ASSET_ID is visible in the URL on the asset details page.</p>
+<h2>Debugging and Troubleshooting</h2>
+<p>After a couple of months I noted that the data in Home Assistant was no longer update. I enabled detailed logging in the OpenRemote HAProxy container:</p>
+<pre class="language-yaml"><!-- HTML_TAG_START --><code class="language-yaml"><span class="token key atrule">PROXY_LOGLEVEL</span><span class="token punctuation">:</span> <span class="token string">'info'</span></code><!-- HTML_TAG_END --></pre>
+<p>This revealed the SSL handshake failure:</p>
+<pre class="language-undefined"><!-- HTML_TAG_START --><code class="language-undefined">100.200.70.60:38736 [05/Aug/2025:08:37:12.994] mqtt/1: SSL handshake failure (error:0A000418:SSL routines::tlsv1 alert unknown ca)</code><!-- HTML_TAG_END --></pre>
+<p>The root cause was using the wrong certificate path in my automation script - it was copying from <code>archive/fullchain1.pem</code> instead of the <code>live/fullchain.pem</code> symlink.</p>
+<h2>Visualization</h2>
+<p>Home Assistant’s <a href="https://ultravehiclecard.com" rel="nofollow">Ultra Vehicle Card</a> provides excellent visualization of the tracking data, displaying:</p>
+<ul><li>A picture of the car that changes based on the charging state</li>
+<li>Battery charge level</li>
+<li>Odometer reading</li></ul>
+<p>Beside that other Home Assistant cards can be used to show:</p>
+<ul><li>Real-time location on a map</li>
+<li>Current speed</li>
+<li>Altitude</li></ul>
+<p>Template sensors extract individual attributes for use in other automations and dashboards.</p>
+<h2>Lessons Learned</h2>
+<ol><li><strong>Certificate management is critical</strong>: Automate extraction but always use the <code>live/</code> symlink</li>
+<li><strong>OAuth2 complexity</strong>: Command-line sensors can handle authentication better than REST sensors for short-lived tokens</li>
+<li><strong>Enterprise hardware requirements</strong>: Don’t underestimate power and connectivity requirements</li>
+<li><strong>Teltonika peculiarities</strong>: Certificate order must be reversed, Windows required for configuration</li>
+<li><strong>Network planning</strong>: Multiple ports required, plan for certificate renewal downtime</li></ol>
+<h2>Future Improvements</h2>
+<ul><li>Investigate running TCT on an x64 Linux VM with a separate OBD-II power supply so configuration can be done outside the car.</li></ul>
+<p>This setup provides enterprise-grade vehicle tracking with full control over data and impressive integration possibilities with home automation systems. While the initial setup requires effort, the result is a robust, self-hosted fleet management solution.</p></article></main>
+
+<footer class="svelte-r5ma2i"><div class="footer-container main-column svelte-r5ma2i"><div><a class="cc svelte-r5ma2i" href="https://creativecommons.org/licenses/by-nc-sa/3.0/"><img src="images/by-nc-sa.eu.svg" alt="creative commons" height="50px">
+        <div>2003-2025 MDWORLD</div></a></div>
+
+    <div><p>This site uses no tracking, analytics or cookies.</p>
+      <p>To prevent <a href="https://en.wikipedia.org/wiki/Link_rot">Link Rot</a>, URLs to articles
+        of previous versions of this blog are persistent since 2018.
+      </p>
+      <p>Hosted on <a href="https://pages.github.com">Github Pages</a>, domain at
+        <a href="https://vdx.nl">VDX.nl</a></p>
+      <a data-sveltekit-reload class="rss svelte-r5ma2i" href="https://mdworld.nl/rss.xml"><img src="images/rss.svg" alt="RSS"> RSS</a></div></div>
+</footer>
+
+
+			<script type="application/json" data-sveltekit-fetched data-url="/api/post/asset-tracking">{"status":200,"statusText":"","headers":{},"body":"\"2025-08-08-asset-tracking\""}</script>
+			<script>
+				{
+					__sveltekit_35wjxw = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						env: {}
+					};
+
+					const element = document.currentScript.parentElement;
+
+					const data = [null,null];
+
+					Promise.all([
+						import("./_app/immutable/entry/start.8bb53fb6.js"),
+						import("./_app/immutable/entry/app.74683ed1.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data,
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

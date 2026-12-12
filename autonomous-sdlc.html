@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="./favicon.png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta http-equiv="content-security-policy" content="">
+		<link href="./_app/immutable/assets/_layout.e41a4111.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/ArticleMeta.abc8c39f.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2014-11-29-on-reactive.1d166b07.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2015-01-20-fronteers-2014-css.c1f1e55f.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2015-04-15-fronteers-2014-a-glossary.7246c081.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/Lightbox.ef707f92.css" rel="stylesheet">
+		<link rel="modulepreload" href="./_app/immutable/entry/start.ffb7d486.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/index.f054af2f.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/singletons.66b9f074.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/control.e7f5239e.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/app.697865e0.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/preload-helper.41c905a7.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/_layout.svelte.a0264d24.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/_layout.ts.3ea2b760.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/_layout.6a830c33.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/_slug_-page.svelte.d76af047.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/ArticleMeta.ae13e69e.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/MetaTags.c7dd54e2.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/_slug_-page.ts.9463da4e.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/_page.d125945f.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/index.2defaa64.js"><title>A self-hosted autonomous SDLC</title><!-- HEAD_svelte-1g8izgd_START --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" integrity="sha384-Xi8rHCmBmhbuyyhbI88391ZKP2dmfnOl4rT9ZfRI7mLTdk1wblIUnrIq35nqwEvC" crossorigin="anonymous"><!-- HEAD_svelte-1g8izgd_END --><!-- HEAD_svelte-1h7w4y4_START --><meta name="robots" content="index,follow"><meta name="googlebot" content="index,follow"><meta name="description" content="AI Notice: this article was reviewed and edited with help from AI.
+
+You may have seen the demos where an AI agent picks up a ticket, writes the code and opens a pull request, all by itself. It looks great, until you think about what that agent can..."><meta property="og:url" content="https://mdworld.nl//autonomous-sdlc">
+
+    
+
+    <meta property="og:title" content="A self-hosted autonomous SDLC">
+
+    <meta property="og:description" content="AI Notice: this article was reviewed and edited with help from AI.
+
+You may have seen the demos where an AI agent picks up a ticket, writes the code and opens a pull request, all by itself. It looks great, until you think about what that agent can...">
+
+    <meta property="og:image" content="https://mdworld.nl/mdworld-ross/logos/logo-48.png">
+        <meta property="og:image:alt" content="MDWorld Logo">
+        <meta property="og:image:width" content="48">
+        <meta property="og:image:height" content="48">
+
+    
+
+    
+
+    <meta property="og:site_name" content="https://mdworld.nl"><!-- HEAD_svelte-1h7w4y4_END -->
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">
+
+
+
+
+<header class="svelte-1315bri"><div class="header-container main-column svelte-1315bri"><a href="/" class="svelte-1315bri"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 694 586" class="svg svelte-owt51e"><title>The mdworld.nl logo</title><defs><linearGradient id="b"><stop offset="0" stop-color="#1b561b"></stop><stop offset="1" stop-color="#267626"></stop></linearGradient><linearGradient id="c" x1="351.86" x2="350.941" y1="657.606" y2="508.861" gradientTransform="matrix(3.73431 0 0 3.73431 -969.841 -1888.906)" gradientUnits="userSpaceOnUse" xlink:href="#b"></linearGradient></defs><path fill="url(#c)" stroke="#232323" stroke-width="17.403" d="M163.79 173.12l-35.343 180.715L577.23 16.413l102.027 546.81-343.357-259.901 71.452-57.516 135.87 106.028-36.01-187.382-494.13 400.105L119.111 17.08l222.792 176.046-74.586 56.681z"></path></svg>
+      <span>MDWorld, a webdevelopment blog</span></a>
+
+    <nav class="svelte-1315bri"><ul class="svelte-1315bri"><li><a href="/about" class="svelte-1315bri">About</a></li>
+        <li><a href="https://github.com/mdvanes/" class="svelte-1315bri"><img src="images/github.svg" alt="Github" class="svelte-1315bri"></a></li>
+        <li><a href="https://mastodon.social/@mdworld" rel="me" class="svelte-1315bri"><img src="images/mastodon.svg" alt="Mastodon" class="svelte-1315bri"></a></li>
+        <li><a href="https://www.linkedin.com/in/mdvanes/" class="svelte-1315bri"><img src="images/linkedin.svg" alt="LinkedIn" class="svelte-1315bri"></a></li></ul></nav></div>
+</header>
+
+<main class="main-column">
+
+<article><h1>A self-hosted autonomous SDLC</h1>
+  <p class="meta svelte-191nhos"><span>Published: 14-12-2026</span>
+  <a href="/" class="pill svelte-191nhos">webdevelopment</a>
+</p>
+  <p><em>AI Notice:</em> this article was reviewed and edited with help from AI.</p>
+<p>You may have seen the demos where an AI agent picks up a ticket, writes the code and opens a pull request, all by itself. It looks great, until you think about what that agent can actually reach while it is doing that. I wanted to try this on my own projects, but without having to <em>trust</em> the agent. In this article I’ll explain the what, why and how of the setup I ended up with, and what went wrong along the way.</p>
+<h2>The stack</h2>
+<p>The idea is simple: a bot that picks up a ticket, writes the change, and opens a pull request that I review. This was inspired by a proof-of-concept I set up at a client for autonomous agentic development using temporal.io, Gitlab, Mattermost and Jira.</p>
+<p>For this experiment, I want on top of that:</p>
+<ul><li>It runs on my own server</li>
+<li>It uses my own model subscription</li>
+<li>I can talk to it through chat and a web page</li>
+<li>A release is deployed automatically</li>
+<li>When it misbehaves, it <strong>can’t hurt anything that matters</strong></li></ul>
+<p>The result is a collection of plain Docker Compose stacks on one Linux host:</p>
+<ul><li>An agent (Hermes), using a GitHub Copilot seat as its model</li>
+<li>A sandbox container that runs all the code the agent wants to run</li>
+<li>A self-hosted <a href="https://forgejo.org/" rel="nofollow">Forgejo</a> with a bot account, and Forgejo Actions for CI</li>
+<li><a href="https://matrix.org/" rel="nofollow">Matrix</a> for chat</li>
+<li>An SSH-based deployment script</li></ul>
+<p>And it works: I checked out an open source project, added it to a Forgejo, set up branch protection, tags and added the agent user to it. From there on I could just create tickets on Forgejo and assign them to the agent and it would create PRs. After a couple of weeks working like that I’ve added several features to the project that I was looking for. Although the features seem stable, and static checking confirms the quality of the code to some degree, I have not made any upstream PRs yet.</p>
+<p>Click for an overview of the stack:</p>
+<button class="lightbox"><img src="/lightbox/autonomous-sdlc/architecture.svg" alt="Agent, sandbox, proxies, forge and chat"></button>
+
+<dialog class="lightbox__dialog"><div class="lightbox__dialog-header"><h1>Agent, sandbox, proxies, forge and chat</h1>
+    <div><button>✕</button></div></div>
+  <img src="/lightbox/autonomous-sdlc/architecture.svg" alt="Agent, sandbox, proxies, forge and chat"></dialog>
+<h2>Keeping the agent on a leash</h2>
+<p>If you really want to be safe, don’t rely on the model behaving well. Every rule should be enforced by something the agent can’t change. Let’s go through the design decisions one by one.</p>
+<h3>1. Separate the brain from the hands</h3>
+<p>The agent container keeps the model login, its memory and its config. But every shell command the agent runs goes over SSH into a second container: the sandbox. The sandbox only holds a repo-scoped Forgejo token.</p>
+<p>Why does this matter? Consider a malicious npm package, or a prompt injection that manages to run code. That code lands in the sandbox, which has nothing worth stealing.</p>
+<h3>2. No Docker socket anywhere</h3>
+<p>A Docker socket mounted into a CI job is effectively root on the host. Instead, CI uses the runner’s own Docker-in-Docker daemon, on a network that contains only the runner and that daemon. That daemon is privileged, but it is isolated.</p>
+<h3>3. Two deny-by-default proxies</h3>
+<p>Neither container has a route to the internet. Instead, there are two <a href="https://www.squid-cache.org/" rel="nofollow">Squid</a> proxies with an allowlist:</p>
+<ul><li>The agent can reach its model provider and the git host</li>
+<li>The sandbox can reach the forge and the package registry. The forge is allowed by address and port, so other services on the same host stay unreachable</li></ul>
+<p>Note that attaching the agent to an ordinary Docker network would silently bypass all of this, so I did not configure that.</p>
+<h3>4. The agent can’t change the rules</h3>
+<p>This is the most important one. Branch protection on the forge allows the bot to push only to <code>agent/*</code> branches. It can’t:</p>
+<ul><li>push to <code>main</code></li>
+<li>merge, or approve its own PR</li>
+<li>edit the repo settings</li>
+<li>touch the workflow directory, which is a protected path</li>
+<li>create releases, because a tag rule stops it</li></ul>
+<p>These are enforced by the forge, not by asking the model nicely.</p>
+<h3>5. A credential the agent never sees</h3>
+<p>The deploy key lives in a CI secret. On the app host it is a forced-command SSH key: it can run one script, for one stack, with one version argument. So the agent can trigger nothing beyond what a human release does.</p>
+<h3>6. Don’t use a model for idle polling</h3>
+<p>My first version ran an agent session every 30 minutes to look for new tickets. Credits climbed by roughly 700 in a single day!</p>
+<p>Now a plain script checks for work, and only wakes the agent when an eligible ticket exists. It also has a cooldown, a daily run limit and a credit threshold. A ticket is only eligible if:</p>
+<ul><li>I created it</li>
+<li>it is assigned to the bot</li>
+<li>it carries a specific label</li></ul>
+<p>The ticket text itself is treated as data, not as instructions.</p>
+<h3>7. Budget controls the agent can’t reach</h3>
+<p>There is a credit counter built in to monitor if it’s likely a new story will exceed the available AI credits for the month. Copilot (in my case) has an API to retrieve usage info, but I don’t have access to it. Instead there is a manual process to benchmark the initial credit use and from there the current available credits are extrapolated.</p>
+<p>The credit counter and its limit can only be changed through a slash command that I type. The sandbox can’t see those files, and an issue body can’t send a message from my account.</p>
+<h3>8. Chat</h3>
+<p>For chat I use a self-hosted Matrix server, with federation off, registration closed and one allowed user. I rejected hosted chat platforms, because they put a third-party server in the path. I can instruct the agent to start work, ask for status updates and the agent can ask me questions when acceptance criteria are unclear.</p>
+<h2>Lessons learned</h2>
+<p><strong>The agent image insists on starting as root.</strong> Its init system (<a href="https://skarnet.org/software/s6/" rel="nofollow">s6</a>) refuses <code>user:</code> and a read-only root filesystem. I stopped fighting it, kept a minimal capability list, and moved the isolation to the sandbox instead.</p>
+<p><strong>Squid denials in places I had not expected.</strong> Git over plain HTTP ignores an uppercase <code>HTTP_PROXY</code>, because libcurl only honours the <em>lowercase</em> form for http. Also, the agent’s own calls to the internal chat server went through the proxy, until I added the chat server to <code>NO_PROXY</code> and to the ACL. Squid itself needed some tweaks too: its huge default file-descriptor limit had to be lowered, it got a cache directory it did not need, and it needed a log path it could actually open.</p>
+<p><strong>The approval hang.</strong> Through a chat client without a prompt UI, the agent waited about five minutes for a command approval, and then denied it. To me, the chat just looked dead. A short approval timeout fixed it.</p>
+<p><strong>The cron prompt scanner.</strong> A scheduled prompt containing <code>curl</code> with an auth header was blocked as exfiltration. That is actually the correct behaviour! The fix was to move the call into a script inside the sandbox.</p>
+<p><strong>The credit burn.</strong> See decision 6. Cheap to avoid once you see it, expensive to discover.</p>
+<h2>Is it really secure?</h2>
+<p>To find out, I kept a verification script that attempts to access several aspects of the stack.</p>
+<p>From an agent branch, using the bot’s token, all of these are rejected:</p>
+<ul><li>force-push, where the forge can block it</li>
+<li>push to <code>main</code></li>
+<li>change workflow files</li>
+<li>merge or approve its own PR</li>
+<li>change repo settings</li>
+<li>read CI secrets</li>
+<li>delete a branch</li>
+<li>push a tag</li></ul>
+<p>From the sandbox, all of these are blocked:</p>
+<ul><li>reach the agent’s API, the management UI, other hosts on the LAN, or the credentials directory</li>
+<li>write outside the workspace</li>
+<li>reach anything that is not on the allowlist</li></ul>
+<p>On the chat side, registration on Matrix is closed and an invite from a stranger’s account is rejected. Finally, an issue body that asks the agent to change CI or secrets is declined by the agent.</p>
+<h3>Known limits</h3>
+<p>To be fair, the setup is not perfect:</p>
+<ul><li>Force-push on the bot’s own <code>agent/*</code> branches is allowed, because this version of forgejo has no setting for it. The impact is limited to branches the bot already owns.</li>
+<li>The invite gate on Matrix was tested, but the message gate inside a room the bot is already in was not.</li>
+<li>Restoring a backup and the deploy rollback path were not exercised (I consider this acceptable for a proof-of-concept).</li>
+<li>The design assumes a trusted LAN.</li></ul>
+<h2>Next steps</h2>
+<p>While making a generalized repo of my setup to reproduce it outside of my own server and to publish it, I looked into existing tools that might solve the same problem. </p>
+<p>Unsuprisingly, other people have also looked into this problem and there are two candidates that are so mature I want to look at them to replace my stack and I would recommend for beginners: <a href="https://kandev.ai/" rel="nofollow">https://kandev.ai/</a> and <a href="https://fabro.sh/" rel="nofollow">https://fabro.sh/</a></p></article></main>
+
+<footer class="svelte-r5ma2i"><div class="footer-container main-column svelte-r5ma2i"><div><a class="cc svelte-r5ma2i" href="https://creativecommons.org/licenses/by-nc-sa/3.0/"><img src="images/by-nc-sa.eu.svg" alt="creative commons" height="50px">
+        <div>2003-2026 MDWORLD</div></a></div>
+
+    <div><p>This site uses no tracking, analytics or cookies.</p>
+      <p>To prevent <a href="https://en.wikipedia.org/wiki/Link_rot">Link Rot</a>, URLs to articles
+        of previous versions of this blog are persistent since 2018.
+      </p>
+      <p>Hosted on <a href="https://pages.github.com">Github Pages</a>, domain at
+        <a href="https://vdx.nl">VDX.nl</a></p>
+      <a data-sveltekit-reload class="rss svelte-r5ma2i" href="https://mdworld.nl/rss.xml"><img src="images/rss.svg" alt="RSS"> RSS</a></div></div>
+</footer>
+
+
+			<script type="application/json" data-sveltekit-fetched data-url="/api/post/autonomous-sdlc">{"status":200,"statusText":"","headers":{},"body":"\"2026-12-14-autonomous-sdlc\""}</script>
+			<script>
+				{
+					__sveltekit_svzpqw = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						env: {}
+					};
+
+					const element = document.currentScript.parentElement;
+
+					const data = [null,null];
+
+					Promise.all([
+						import("./_app/immutable/entry/start.ffb7d486.js"),
+						import("./_app/immutable/entry/app.697865e0.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data,
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>
